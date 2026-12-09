@@ -123,17 +123,6 @@ For a similar change that was not authorized, I would:
 5. Review the source administrative account and its use if the change was not expected.
 6. Keep the relevant Windows Security and SIEM records for follow-up investigation.
 
-## Cleanup
-
-After collecting the evidence, I:
-
-- Removed the test registry key from `HKLM\SOFTWARE\Exercise09Lab`.
-- Removed the temporary account from the local **Administrators** group.
-- Confirmed the removal with Event ID 4733 in the Windows Security log.
-- Deleted the temporary domain account from Active Directory.
-- Kept the Windows Security and Wazuh event records.
-- Left the required audit settings enabled for future lab monitoring.
-
 ## Conclusion
 
 This exercise helped me investigate local privilege changes on a Windows endpoint. By correlating Events 4732, 4624 and 4672, I identified the group change, verified the elevated logon session and reviewed the special privileges assigned to it. I also confirmed the removal with Event ID 4733 and checked how Wazuh reported the activity.
